@@ -43,3 +43,4 @@ do
   done
 
   echo "You guessed it in $NUMBER_OF_GUESSES tries. The secret number was $SECRET_NUMBER. Nice job!"
+  psql -U freecodecamp -d number_guess -q -c "INSERT INTO games(user_id, guesses) VALUES ($USER_ID, $NUMBER_OF_GUESSES);"
